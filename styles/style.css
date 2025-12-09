@@ -52,16 +52,24 @@ main#card {
     flex-flow: column nowrap;
     width: 384px;
     height: 522px;
-    padding: 24px;
+    padding: var(--spacing-300);
     border: 1px solid var(--gray-950);
     border-radius: 20px;
     box-shadow: 8px 8px 0px var(--gray-950);
+    gap: var(--spacing-300);
 }
 
 div#cover > img {
+    display: flex;
     border-radius: 10px;
     height: 200px;
-    margin-bottom: var(--spacing-300);
+    width: 336px;
+}
+
+article#content {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--spacing-150);
 }
 
 article > p#tag {
@@ -74,14 +82,59 @@ article > p#tag {
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 14px;
+    font-size: clamp(12px, 2vw, 14px);
     line-height: 150%;
     letter-spacing: 0%;
-    margin-bottom: var(--spacing-150);
 }
 
 article > p#date {
+    color: var(--gray-950);
+    font-weight: 500;
+    font-size: clamp(12px, 2vw, 14px);
+    line-height: 150%;
+    letter-spacing: 0%;
+}
+
+article > h1 {
+    color: var(--gray-950);
+    font-weight: 700;
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 150%;
+    letter-spacing: 0%;
+    transition: .5s ease-in-out;
+}
+
+article > h1:hover {
+    color: var(--yellow);
+    cursor: pointer;
+}
+
+article > p#text {
+    color: var(--gray-500);
+    font-weight: 500;
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 150%;
+    letter-spacing: 0%;
     
+}
+
+section#author {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 12px;
+}
+
+section#author > img {
+    height: 32px;
+}
+
+section#author > p {
+    color: var(--gray-950);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0%;
 }
 
 footer {
@@ -110,4 +163,22 @@ footer a {
 
 footer a:hover {
     color: var(--gray-500);
+}
+
+@media screen and (max-width: 550px) {
+    main#card {
+    width: 327px;
+    height: 501px;
+    }
+
+    div#cover > img {
+    width: 279px;
+    height: 200px;
+    object-fit: cover;
+    }
+
+    article > p#tag {
+    width: 73px;
+    height: 26px;
+    }
 }
